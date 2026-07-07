@@ -82,9 +82,10 @@ var paletteColors = []color.Color{
 	color.RGBA{255, 0, 255, 255},
 	color.RGBA{0, 255, 255, 255},
 	color.RGBA{255, 255, 255, 255},
+	color.RGBA{128, 128, 128, 255},
 }
 
-var paletteChars = []rune{'*', '#', '@', '+', '=', '█', '▒'}
+var paletteChars = []rune{'*', '#', '@', '+', '=', ' ',  '█', '▒'}
 
 func (m model) Init() tea.Cmd {
 	return m.listen()
@@ -248,14 +249,10 @@ func teaHandler(globalState *shardState) func(ssh.Session) (tea.Model, []tea.Pro
 func main() {
 	globalState := newSharedState()
 
-	home, err := os.UserHomeDir()
-	if err != nil {
-		log.Fatal(err)
-	}
 
 	s, err := wish.NewServer(
 		wish.WithAddress("0.0.0.0:28347"),
-		wish.WithHostKeyPath(filepath.Join(home, ".ssh/id_ed25519")),
+		wish.WithHostKeyPath("id_ed25519"),
 		wish.WithMiddleware(
 			bm.Middleware(teaHandler(globalState)),
 			lm.Middleware(),
